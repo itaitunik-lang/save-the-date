@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Save the Date · רותם ואיתי</title>
+
+  <!-- WhatsApp / social preview card -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Save the Date · רותם ואיתי · 15.06.2027">
+  <meta property="og:description" content="לחצו להוספת התאריך ליומן 💍">
+  <meta property="og:image" content="https://itaitunik-lang.github.io/save-the-date/save-the-date.jpg">
+  <meta property="og:image:width" content="1221">
+  <meta property="og:image:height" content="687">
+  <meta property="og:url" content="https://itaitunik-lang.github.io/save-the-date/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Save the Date · רותם ואיתי · 15.06.2027">
+  <meta name="twitter:image" content="https://itaitunik-lang.github.io/save-the-date/save-the-date.jpg">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      background: #f7f1e6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .wrap { width: 100%; max-width: 760px; text-align: center; }
+    .card {
+      display: block;
+      line-height: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.18);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card img { width: 100%; height: auto; display: block; }
+    .btn {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 15px 34px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+      background: #b09662;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(176,150,98,0.4);
+      transition: transform .08s ease, background .15s ease;
+    }
+    .btn:hover { background: #9c8351; }
+    .btn:active { transform: scale(0.97); }
+    .sub { margin-top: 14px; color: #8a7d63; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="card" id="card" href="#" role="button" aria-label="הוספת חתונה רותם ואיתי ליומן">
+      <img src="save-the-date.jpg" alt="Save the Date · רותם ואיתי · 15/06/2027">
+    </a>
+    <br>
+    <button class="btn" id="btn">הוספה ליומן 📅</button>
+    <div class="sub">חתונה רותם ואיתי · 15.06.2027</div>
+  </div>
+
+  <script>
+    var EVENT_TITLE = "חתונה רותם ואיתי";
+    var DATE_START = "20270615";
+    var DATE_END   = "20270616";
+
+    function isAndroid() { return /Android/i.test(navigator.userAgent); }
+
+    function googleUrl() {
+      var p = new URLSearchParams({
+        action: "TEMPLATE",
+        text: EVENT_TITLE,
+        dates: DATE_START + "/" + DATE_END
+      });
+      return "https://calendar.google.com/calendar/render?" + p.toString();
+    }
+
+    function addToCalendar() {
+      // Android → Google Calendar; everywhere else → hosted .ics, which opens
+      // the device's DEFAULT calendar (Apple Calendar, Outlook, etc.).
+      if (isAndroid()) {
+        window.open(googleUrl(), "_blank", "noopener");
+      } else {
+        window.location.href = "event.ics";
+      }
+    }
+
+    document.getElementById("card").addEventListener("click", function (e) {
+      e.preventDefault(); addToCalendar();
+    });
+    document.getElementById("btn").addEventListener("click", addToCalendar);
+  </script>
+</body>
+</html>
