@@ -86,13 +86,9 @@
     }
 
     function addToCalendar() {
-      // Android → Google Calendar; everywhere else → hosted .ics, which opens
-      // the device's DEFAULT calendar (Apple Calendar, Outlook, etc.).
-      if (isAndroid()) {
-        window.open(googleUrl(), "_blank", "noopener");
-      } else {
-        window.location.href = "event.ics";
-      }
+      // Always open Google Calendar — on every device (incl. iPhone) the event
+      // is added to the user's Google account, not the native Apple Calendar.
+      window.open(googleUrl(), "_blank", "noopener");
     }
 
     document.getElementById("card").addEventListener("click", function (e) {
